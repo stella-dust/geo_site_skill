@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Convenience wrapper for running the CLI from repository root.
+# Example:
+#   ./bin/geo_audit audit --base-url https://www.worldfirst.com/uk/ --out-dir out
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+python -m src.cli "$@"

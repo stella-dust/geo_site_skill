@@ -1,0 +1,117 @@
+ruleset: geo10
+version: 0.1.0
+rules:
+- id: c01_fraggle
+  name: 倒金字塔内容模型（Fraggle/答案优先）
+  goal: 在 H1/H2 后前 10% 内容中存在 40-60 字（或 1-2 句英文）定义型摘要
+  inputs_needed:
+  - snapshot.headings_outline
+  - snapshot.key_blocks
+  thresholds:
+    min_chars: 40
+    max_chars: 160
+  severity: P0
+  token_budget:
+    max_evidence_chars: 6000
+- id: c02_fact_density
+  name: 高信息增益与事实密度
+  goal: 事实点（数字/单位/比例/币种）密度达到阈值，并标记动态占位异常
+  inputs_needed:
+  - snapshot.visible_text
+  - snapshot.render_diff
+  thresholds:
+    min_facts_per_200w: 4
+  severity: P0
+  token_budget:
+    max_evidence_chars: 8000
+- id: c03_semantic_footprint
+  name: 扩展语义足迹（Topic Cluster / FAQ）
+  goal: 存在 FAQ/相邻主题覆盖，支撑查询扇出召回
+  inputs_needed:
+  - snapshot.visible_text
+  - repo.schema_inventory
+  thresholds:
+    min_faq_questions: 6
+  severity: P1
+  token_budget:
+    max_evidence_chars: 8000
+- id: c04_machine_readability
+  name: 机器可读性优化（JS 动态内容风险）
+  goal: raw 抽取与渲染可见文本差异可控；关键事实不应仅在 JS 渲染后出现
+  inputs_needed:
+  - snapshot.raw_html
+  - snapshot.rendered_html
+  - snapshot.render_diff
+  thresholds:
+    max_stat_mismatch: 2
+  severity: P0
+  token_budget:
+    max_evidence_chars: 6000
+- id: c05_schema_jsonld
+  name: 严格实施架构标记（Schema Markup / JSON-LD）
+  goal: 关键页面类型具备相应 JSON-LD；字段完整且一致
+  inputs_needed:
+  - repo.html_samples
+  - repo.schema_inventory
+  thresholds:
+    min_schema_blocks: 1
+  severity: P1
+  token_budget:
+    max_evidence_chars: 9000
+- id: c06_semantic_html
+  name: 遵循语义 HTML 标准（标题/列表/表格）
+  goal: 标题层级合理；列表用 ul/ol；表格用 th；提升可抽取性
+  inputs_needed:
+  - snapshot.headings_outline
+  - repo.html_samples
+  thresholds:
+    max_h1: 1
+    max_heading_jumps: 2
+  severity: P1
+  token_budget:
+    max_evidence_chars: 7000
+- id: c07_entity_authority
+  name: 强化实体权威与关联（站内可验证部分）
+  goal: Organization schema / About / Footer 中包含 sameAs/监管与权威证明入口；站外部分输出待办
+  inputs_needed:
+  - repo.schema_inventory
+  - snapshot.visible_text
+  - offsite.serp_summary
+  thresholds:
+    min_sameas: 2
+  severity: P1
+  token_budget:
+    max_evidence_chars: 8000
+- id: c08_entity_consistency
+  name: 确保实体信息一致性（NAP/法律实体）
+  goal: 品牌名/法律实体/地址/服务范围在站内关键页面一致；差异输出清单
+  inputs_needed:
+  - repo.entity_fields
+  - snapshot.visible_text
+  thresholds:
+    max_inconsistencies: 0
+  severity: P0
+  token_budget:
+    max_evidence_chars: 8000
+- id: c09_robots_policy
+  name: 策略性管理 robots.txt（含 AI/RAG bots 矩阵）
+  goal: 允许必要爬虫访问内容页；屏蔽后台/敏感路径；声明 sitemap
+  inputs_needed:
+  - snapshot.robots_txt
+  - repo.robots_txt
+  thresholds:
+    must_have_sitemap: true
+  severity: P1
+  token_budget:
+    max_evidence_chars: 6000
+- id: c10_llms_txt
+  name: 部署 llms.txt（质量分级与生成建议）
+  goal: 存在 llms.txt 且按主题分组指向核心 LLM 友好文档；否则生成草案
+  inputs_needed:
+  - snapshot.llms_txt
+  - repo.llms_txt
+  thresholds:
+    min_quality_level: 2
+  severity: P1
+  token_budget:
+    max_evidence_chars: 6000

@@ -1,0 +1,37 @@
+ruleset: geoplus
+version: 0.1.0
+rules:
+- id: p01_i18n_canonical_hreflang
+  name: 国际化与消歧（canonical/hreflang/x-default）
+  goal: 多地区站避免重复与实体割裂，确保索引与 AI 召回一致
+  inputs_needed:
+  - repo.html_samples
+  - snapshot.raw_html
+  thresholds:
+    must_have_canonical: true
+  severity: P1
+  token_budget:
+    max_evidence_chars: 8000
+- id: p02_sitemap_health
+  name: Sitemap 健康度（可访问性/lastmod/覆盖率）
+  goal: sitemap 可被机器稳定抓取，且关键页面覆盖并含 lastmod
+  inputs_needed:
+  - snapshot.sitemap_xml
+  - repo.sitemap_xml
+  thresholds:
+    must_be_http_200: true
+  severity: P0
+  token_budget:
+    max_evidence_chars: 7000
+- id: p03_attribution_readiness
+  name: 可引用性（Attribution-readiness）
+  goal: 存在可引用定义句/数据句，带明确主语、单位、时间；存在 lastUpdated/dateModified 等信号
+  inputs_needed:
+  - snapshot.visible_text
+  - repo.html_samples
+  - repo.schema_inventory
+  thresholds:
+    min_attributable_claims: 3
+  severity: P1
+  token_budget:
+    max_evidence_chars: 8000

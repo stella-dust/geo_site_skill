@@ -1,0 +1,11 @@
+ruleset: stack_base
+version: 0.1.0
+rules:
+- id: s00_stack_profile
+  name: 技术栈识别（基础能力）
+  goal: 从本地源码识别技术栈，并在报告中给出识别结果与信号
+  inputs_needed:
+  - meta.repo_path
+  severity: P2
+  token_budget:
+    max_evidence_chars: 3000

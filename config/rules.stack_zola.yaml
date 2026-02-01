@@ -1,0 +1,20 @@
+ruleset: stack_zola
+version: 0.1.0
+rules:
+- id: s00_stack_profile
+  name: 技术栈识别（基础能力）
+  goal: 从本地源码识别技术栈，并启用对应的 stack checks
+  inputs_needed:
+  - meta.repo_path
+  severity: P2
+  token_budget:
+    max_evidence_chars: 2000
+
+- id: s01_zola_templates
+  name: Zola 模板与元信息（title/description/canonical/RSS）
+  goal: Zola 项目常见 GEO 风险点检查
+  inputs_needed:
+  - meta.repo_path
+  severity: P1
+  token_budget:
+    max_evidence_chars: 4000

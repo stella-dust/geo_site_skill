@@ -1,0 +1,21 @@
+ruleset: stack_nextjs
+version: 0.1.0
+rules:
+- id: s00_stack_profile
+  name: 技术栈识别（基础能力）
+  goal: 从本地源码识别技术栈，并启用对应的 stack checks
+  inputs_needed:
+  - meta.repo_path
+  severity: P2
+  token_budget:
+    max_evidence_chars: 2000
+
+- id: s01_nextjs_rendering
+  name: Next.js 渲染策略与可抓取性（SSR/SSG/CSR 风险）
+  goal: Next.js 项目常见 GEO 风险点检查
+  inputs_needed:
+  - meta.repo_path
+  - snapshot.raw_html
+  severity: P1
+  token_budget:
+    max_evidence_chars: 4000

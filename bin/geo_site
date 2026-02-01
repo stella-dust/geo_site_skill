@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Claude skill entrypoint (POSIX)
+# Usage:
+#   geosite --base-url https://builderstream.info/ --repo-path /path/to/repo
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$DIR/.." || exit 1
+python -m src.cli audit "$@"

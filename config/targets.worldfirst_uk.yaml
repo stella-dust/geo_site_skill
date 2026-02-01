@@ -1,0 +1,40 @@
+base_url: https://www.worldfirst.com/uk/
+site_name: WorldFirst UK
+lanes:
+  snapshot:
+    enabled: true
+    render_js: false
+  repo:
+    enabled: true
+  offsite:
+    enabled: true
+sampling:
+  max_pages: 6
+  seed_paths:
+  - /uk/
+  - /uk/help-center/
+  - /uk/privacy-policy/
+  - /uk/legal/
+  - /uk/contact/
+  include_patterns:
+  - ^https://www\.worldfirst\.com/uk/
+  exclude_patterns:
+  - /portal
+  - /register
+  - /login
+  - \\?.*
+bots_matrix:
+  openai:
+  - GPTBot
+  - OAI-SearchBot
+  google:
+  - Googlebot
+  - Google-Extended
+  bing:
+  - bingbot
+  apple:
+  - Applebot
+  perplexity:
+  - PerplexityBot
+  anthropic:
+  - ClaudeBot
